@@ -1,23 +1,45 @@
 import streamlit as st
+import requests
 from database import WeatherDatabase
 from weather_engine import WeatherEngine
 
 # --- Configuration ---
-# PASTE YOUR API KEY HERE
-API_KEY = "56214746ca0b96560d275110ccafda40"
+# Pulls your secure key from Streamlit Cloud Secrets
+API_KEY = st.secrets["API_KEY"]
 
 engine = WeatherEngine(API_KEY)
 db = WeatherDatabase()
 
-st.set_page_config(page_title="Meteo-Intelligence", layout="wide")
+st.set_page_config(page_title="Meteo-Intelligence", page_icon="🌍", layout="wide")
+
 # --- Hide Streamlit Branding ---
 hide_streamlit_style = """
     
 """
 st.markdown(hide_streamlit_style, unsafe_allow_html=True)
 
+# --- NEW: IP Geolocation Function ---
+@st.cache_data(ttl=3600) # Caches the location for 1 hour so it runs fast
+def get_local_city():
+    try:
+        response = requests.get("https://ipinfo.io/json", timeout=5)
+        return response.json().get("city")
+    except:
+        return None
+
 # --- Interface Layout ---
 st.title("🌍 AI-Driven Weather Intelligence Dashboard")
+
+# --- Auto-Detect Local Weather Section ---
+local_city = get_local_city()
+if local_city:
+    local_data = engine.fetch_weather(local_city)
+    if "error" not in local_data:
+        st.info(f"📍 **Auto-Detected Location ({local_city}):** The current trend is {local_data['temp']}°C with {local_data['description'].title()}.")
+    else:
+        st.caption("📍 Local weather currently unavailable.")
+
+st.markdown("---")
 
 # Sidebar for Search History
 with st.sidebar:
