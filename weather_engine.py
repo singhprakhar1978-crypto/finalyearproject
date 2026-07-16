@@ -42,9 +42,15 @@ class WeatherEngine:
         if cond_id >= 200 and cond_id < 300: 
             precautions.extend(["Stay indoors away from electrical lines.", "Unplug sensitive home appliances."])
             actions.extend(["Postpone outdoor commutes immediately.", "Secure loose exterior items."])
-        elif cond_id >= 300 and cond_id < 600: 
-            precautions.extend(["Road friction reduced. Reduce driving speed.", "Carry waterproofing gear."])
-            actions.extend(["Check localized urban flash-flooding alerts.", "Keep electronics sealed."])
+        # Drizzle and Light Rain (Codes 300 to 501)
+        elif cond_id >= 300 and cond_id <= 501: 
+            precautions.extend(["Road friction reduced. Reduce driving speed.", "Carry an umbrella or waterproofing gear."])
+            actions.extend(["Keep electronics sealed.", "Normal outdoor commutes can proceed with caution."])
+            
+        # Heavy, Extreme, or Freezing Rain (Codes 502 to 531)
+        elif cond_id >= 502 and cond_id <= 531:
+            precautions.extend(["HEAVY RAIN DETECTED. Severe visibility reduction.", "High risk of hydroplaning on highways."])
+            actions.extend(["Check localized urban flash-flooding alerts immediately.", "Move vehicles to higher ground if in flood zones."])
         elif cond_id >= 600 and cond_id < 700: 
             precautions.extend(["Black ice hazard on roads. Walk carefully.", "Layer insulating clothing structures."])
             actions.extend(["Clear primary exhaust vents.", "Activate vehicular thermal defrosters."])

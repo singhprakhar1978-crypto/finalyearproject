@@ -10,6 +10,11 @@ engine = WeatherEngine(API_KEY)
 db = WeatherDatabase()
 
 st.set_page_config(page_title="Meteo-Intelligence", layout="wide")
+# --- Hide Streamlit Branding ---
+hide_streamlit_style = """
+    
+"""
+st.markdown(hide_streamlit_style, unsafe_allow_html=True)
 
 # --- Interface Layout ---
 st.title("🌍 AI-Driven Weather Intelligence Dashboard")
