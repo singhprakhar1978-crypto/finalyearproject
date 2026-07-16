@@ -5,7 +5,7 @@ from weather_engine import WeatherEngine
 
 # --- Configuration ---
 # Pulls your secure key from Streamlit Cloud Secrets
-API_KEY = st.secrets["API_KEY"]
+API_KEY = "56214746ca0b96560d275110ccafda40"
 
 engine = WeatherEngine(API_KEY)
 db = WeatherDatabase()
