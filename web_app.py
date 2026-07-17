@@ -2,12 +2,14 @@ import streamlit as st
 import requests
 from database import WeatherDatabase
 from weather_engine import WeatherEngine
+from ml_engine import WeatherPredictor
 
 # --- Configuration ---
 # Pulls your secure key from Streamlit Cloud Secrets
 API_KEY = "56214746ca0b96560d275110ccafda40"
 
 engine = WeatherEngine(API_KEY)
+predictor = WeatherPredictor()
 db = WeatherDatabase()
 
 st.set_page_config(page_title="Meteo-Intelligence", page_icon="🌍", layout="wide")
@@ -65,10 +67,15 @@ if st.button("Analyze Telemetry") and city:
         st.success(f"Target Acquired: {dataset['city']}, {dataset['country']}")
         
         # Display Metrics in Columns
-        col1, col2, col3 = st.columns(3)
+        # Generate ML Prediction
+        ml_forecast = predictor.predict_tomorrow(dataset['temp'], dataset['humidity'])
+        
+        # Display Metrics in Columns
+        col1, col2, col3, col4 = st.columns(4)
         col1.metric("Temperature", f"{dataset['temp']} °C")
         col2.metric("Humidity", f"{dataset['humidity']}%")
         col3.metric("Wind Speed", f"{dataset['wind_speed']} m/s")
+        col4.metric("🤖 AI Forecast (24h)", f"{ml_forecast} °C")
         
         st.markdown("---")
         st.subheader("🤖 Live Dynamic Health & Safety Advisory")
